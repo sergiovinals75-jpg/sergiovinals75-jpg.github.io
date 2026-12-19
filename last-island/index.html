@@ -68,7 +68,7 @@
   .sub { color: var(--muted); font-size: 1.05rem; max-width: 52em; margin: 0 0 26px; }
   .split { display: grid; grid-template-columns: 1.02fr .98fr; gap: 30px; align-items: center; }
   @media (max-width: 860px) { .hero-grid, .split { grid-template-columns: 1fr; } .hero-grid { padding: 38px 0 52px; } .phone { transform: none; } }
-  .feature-img { width: 100%; border-radius: 22px; border: 2px solid var(--line); box-shadow: 0 20px 40px rgba(0,0,0,.35); display: block; }
+  .feature-img { width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; border-radius: 22px; border: 2px solid var(--line); box-shadow: 0 20px 40px rgba(0,0,0,.35); display: block; }
   ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ul.checks li { padding: 12px 14px 12px 46px; position: relative; background: rgba(16,38,63,.75); border: 1px solid var(--line); border-radius: 14px; color: #e9e1d0; }
   ul.checks li::before { content: ''; position: absolute; left: 16px; top: 17px; width: 16px; height: 10px; border-left: 4px solid var(--teal); border-bottom: 4px solid var(--teal); transform: rotate(-45deg); border-radius: 2px; }
