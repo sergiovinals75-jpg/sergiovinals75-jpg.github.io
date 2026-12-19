@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Island — Tu isla. Tu última noche.</title>
+<meta name="description" content="Last Island: juego de estrategia y defensa por oleadas para Android. Construye tu asentamiento, usa las Corrientes de Marea para desviar a los enemigos y sobrevive a 8, 10 o 12 noches. Funciona sin conexión y sin compras integradas.">
+<link rel="canonical" href="https://sergiovinals75-jpg.github.io/last-island/">
+<meta name="theme-color" content="#081226">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Last Island — Tu isla. Tu última noche.">
+<meta property="og:description" content="Estrategia, construcción y defensa por oleadas en una isla que tú rediseñas. Muy pronto en Google Play.">
+<meta property="og:url" content="https://sergiovinals75-jpg.github.io/last-island/">
+<meta property="og:image" content="https://sergiovinals75-jpg.github.io/last-island/assets/img/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face { font-family: 'Fredoka'; src: url('assets/fonts/Fredoka.ttf') format('truetype'); font-weight: 300 700; font-display: swap; }
+  @font-face { font-family: 'Nunito'; src: url('assets/fonts/Nunito.ttf') format('truetype'); font-weight: 200 1000; font-display: swap; }
+  :root {
+    --ink: #16223b; --night: #081226; --navy: #0b1630; --panel: #10263f; --panel2: #173a55;
+    --cream: #f4e9d4; --muted: #a9bdd0; --gold: #ffe9a3; --gold2: #f7c948; --coral: #ff6b4a;
+    --teal: #6fcfbc; --teal-d: #3fa796; --line: rgba(244,233,212,.14);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--cream); background: var(--night); line-height: 1.65; }
+  h1,h2,h3,.btn,.brand { font-family: 'Fredoka', 'Nunito', system-ui, sans-serif; letter-spacing: .2px; }
+  a { color: var(--gold); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(8,18,38,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 14px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; color: var(--cream); text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border-radius: 11px; }
+  .nav .links { margin-left: auto; display: flex; gap: 18px; align-items: center; }
+  .nav .links a { color: var(--cream); text-decoration: none; font-weight: 700; font-size: .95rem; opacity: .9; }
+  .nav .links a:hover { opacity: 1; color: var(--gold); }
+  .nav .badge { font-size: .78rem; font-weight: 800; background: rgba(63,167,150,.18); color: var(--teal); border: 1px solid rgba(111,207,188,.45); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  @media (max-width: 720px) { .nav .links a.hide-s { display: none; } }
+  .hero { position: relative; overflow: hidden; background:
+      radial-gradient(900px 420px at 78% 8%, rgba(255,233,163,.16), transparent 60%),
+      radial-gradient(700px 380px at 10% 20%, rgba(111,207,188,.12), transparent 60%),
+      linear-gradient(180deg, #081226 0%, #122c4d 46%, #3b567c 68%, #b0606c 82%, #f08a5d 94%, #ffc47a 100%); }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 34px; align-items: center; padding: 58px 0 70px; }
+  .eyebrow { font-family: 'Fredoka'; font-weight: 600; color: var(--gold); font-size: .86rem; letter-spacing: .16em; margin: 0 0 8px; }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: .95; margin: 0 0 14px; font-weight: 700; }
+  .hero h1 .a { color: var(--gold); text-shadow: 0 6px 0 rgba(8,18,38,.55); display: block; }
+  .hero h1 .b { color: var(--coral); text-shadow: 0 7px 0 var(--ink), 0 10px 0 rgba(8,18,38,.35); display: block; }
+  .hero p.lead { font-size: 1.18rem; font-weight: 700; color: var(--cream); max-width: 34em; margin: 0 0 18px; text-shadow: 0 2px 6px rgba(8,18,38,.45); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .chip { font-size: .82rem; font-weight: 800; border-radius: 999px; padding: 6px 12px; background: rgba(8,18,38,.55); border: 1px solid rgba(244,233,212,.28); color: var(--cream); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; font-size: 1.02rem; padding: 14px 22px; border-radius: 18px; text-decoration: none; border: 2px solid var(--ink); cursor: pointer; transition: transform .12s ease, filter .12s ease; }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .btn.gold { background: var(--gold2); color: var(--ink); box-shadow: 0 6px 0 #c68f1e, 0 12px 22px rgba(8,18,38,.35); }
+  .btn.teal { background: var(--teal-d); color: #fff9ee; box-shadow: 0 6px 0 #2a7a73, 0 12px 22px rgba(8,18,38,.35); }
+  .btn.ghost { background: rgba(8,18,38,.55); color: var(--cream); border-color: rgba(244,233,212,.38); box-shadow: none; }
+  .soon { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); background: var(--gold2); border: 2px solid var(--ink); border-radius: 18px; padding: 12px 18px; box-shadow: 0 6px 0 #c68f1e; }
+  .soon small { display: block; font-weight: 700; font-size: .72rem; opacity: .8; }
+  .phone { justify-self: center; width: min(300px, 78vw); border-radius: 34px; padding: 10px; background: #0a1526; border: 3px solid rgba(244,233,212,.22); box-shadow: 0 28px 60px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.5); transform: rotate(2deg); }
+  .phone img { width: 100%; display: block; border-radius: 24px; }
+  .wave-edge { display: block; width: 100%; height: 54px; margin-top: -1px; background: var(--night); }
+  section { padding: 64px 0; }
+  section.alt { background: linear-gradient(180deg, #0b1a33, #0d2240); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 700; margin: 0 0 10px; color: var(--cream); }
+  h2 .hl { color: var(--gold); }
+  .kicker { color: var(--teal); font-family: 'Fredoka'; font-weight: 600; letter-spacing: .14em; font-size: .82rem; margin: 0 0 8px; }
+  .sub { color: var(--muted); font-size: 1.05rem; max-width: 52em; margin: 0 0 26px; }
+  .split { display: grid; grid-template-columns: 1.02fr .98fr; gap: 30px; align-items: center; }
+  @media (max-width: 860px) { .hero-grid, .split { grid-template-columns: 1fr; } .hero-grid { padding: 38px 0 52px; } .phone { transform: none; } }
+  .feature-img { width: 100%; border-radius: 22px; border: 2px solid var(--line); box-shadow: 0 20px 40px rgba(0,0,0,.35); display: block; }
+  ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ul.checks li { padding: 12px 14px 12px 46px; position: relative; background: rgba(16,38,63,.75); border: 1px solid var(--line); border-radius: 14px; color: #e9e1d0; }
+  ul.checks li::before { content: ''; position: absolute; left: 16px; top: 17px; width: 16px; height: 10px; border-left: 4px solid var(--teal); border-bottom: 4px solid var(--teal); transform: rotate(-45deg); border-radius: 2px; }
+  ul.checks b { color: var(--cream); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: rgba(16,38,63,.82); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .card img { width: 54px; height: 54px; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.16rem; font-weight: 600; color: var(--cream); }
+  .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  figure.shot { margin: 0; background: rgba(16,38,63,.8); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  figure.shot a { display: block; }
+  figure.shot img { width: 100%; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
+  figure.shot figcaption { padding: 10px 12px 12px; font-size: .86rem; font-weight: 700; color: var(--muted); }
+  .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+  .note { background: rgba(63,167,150,.12); border: 1px solid rgba(111,207,188,.4); border-radius: 18px; padding: 18px 20px; color: #e9e1d0; }
+  .note b { color: var(--teal); }
+  footer { padding: 34px 0 46px; border-top: 1px solid var(--line); background: #07101f; color: var(--muted); font-size: .9rem; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--cream); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--gold); }
+  .links-row { display: flex; flex-wrap: wrap; gap: 18px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="assets/img/icon-256.png" alt="Icono de Last Island"> LAST ISLAND</a>
+    <nav class="links">
+      <a href="#marea" class="hide-s">Corrientes de Marea</a>
+      <a href="#caracteristicas" class="hide-s">Características</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#privacidad" class="hide-s">Privacidad</a>
+      <span class="badge">Muy pronto en Google Play</span>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">UN DIORAMA DE SUPERVIVENCIA</p>
+      <h1><span class="a">LAST</span><span class="b">ISLAND</span></h1>
+      <p class="lead">Tu isla. Tu última noche. Construye tu asentamiento, usa el terreno para desviar a los enemigos y resiste oleadas nocturnas en tres islas procedurales.</p>
+      <div class="chips">
+        <span class="chip">Estrategia offline</span>
+        <span class="chip">8 · 10 · 12 noches</span>
+        <span class="chip">Sin compras integradas</span>
+        <span class="chip">Mejoras roguelite</span>
+      </div>
+      <div class="cta">
+        <!-- PLAY_STORE_BUTTON: cuando la ficha de Google Play esté publicada, sustituye este bloque por:
+             <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.lastisland.game">Ver en Google Play</a> -->
+        <span class="soon" aria-label="Muy pronto en Google Play"><span>Próximamente en Google Play</span></span>
+        <a class="btn ghost" href="#capturas">Ver capturas</a>
+        <a class="btn ghost" href="privacy.html">Política de privacidad</a>
+      </div>
+    </div>
+    <div class="phone"><img src="assets/img/06_batalla.webp" alt="Captura de una batalla nocturna en Last Island" width="1080" height="1920"></div>
+  </div>
+</div>
+
+<section id="marea">
+  <div class="wrap">
+    <p class="kicker">LA MECÁNICA DIFERENCIAL</p>
+    <h2>Corrientes de Marea: <span class="hl">el terreno es tu arma</span></h2>
+    <div class="split">
+      <div>
+        <p class="sub">Los enemigos no caminan al azar: eligen su ruta según el coste de lo que encuentran. Tú decides qué encuentran.</p>
+        <ul class="checks">
+          <li><b>Despeja o bloquea.</b> Los bosques y las rocas cierran el paso: tálalos o minéralos para abrir atajos… que también usarán los enemigos.</li>
+          <li><b>Construye muros.</b> Los Saqueadores rodean si el desvío es corto; los Corredores evitan las murallas; los Arietes las destrozan.</li>
+          <li><b>Tiende puentes y trunca rutas.</b> El agua somera solo se cruza por un puente. Si lo demueles con enemigos encima, la marea se los lleva.</li>
+          <li><b>Atrae con el Tótem de Eco.</b> Los enemigos que entran en su radio van hacia él. El Coloso es inmune; el Faro de Marea los ralentiza.</li>
+          <li><b>Míralo antes de que ocurra.</b> La vista de Rutas redibuja en tiempo real el camino de la próxima oleada.</li>
+        </ul>
+      </div>
+      <img class="feature-img" src="assets/img/feature.webp" alt="Ilustración de Last Island con el Ayuntamiento, el faro y el Coloso" width="1024" height="500" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="caracteristicas" class="alt">
+  <div class="wrap">
+    <p class="kicker">CONTENIDO COMPLETO</p>
+    <h2>Fácil de aprender, <span class="hl">difícil de dominar</span></h2>
+    <p class="sub">Un tutorial interactivo de 9 pasos te enseña lo esencial en dos noches. Después, cada isla te pide una estrategia distinta.</p>
+    <div class="cards">
+      <div class="card"><img src="assets/img/icons/i_rutas.png" alt=""><h3>12 edificios</h3><p>Ayuntamiento, casas, aserradero, cantera, granja, cuartel, torre, muralla, almacén, puente, tótem y faro, con tres niveles.</p></div>
+      <div class="card"><img src="assets/img/icons/i_espada.png" alt=""><h3>5 enemigos</h3><p>Saqueador, Corredor, Ariete, Chamán de Marea y el Coloso, un jefe con pisotada en área. Cada uno se comporta distinto.</p></div>
+      <div class="card"><img src="assets/img/icons/i_estrella.png" alt=""><h3>19 cartas roguelite</h3><p>Tras cada noche par eliges una mejora entre tres o cuatro opciones. Ninguna partida se juega igual.</p></div>
+      <div class="card"><img src="assets/img/icons/i_mapa.png" alt=""><h3>Tres islas y semillas</h3><p>Ensenada Calavera (8 noches), Paso de la Niebla (10) y Corona de Ceniza (12), generadas con semilla reproducible.</p></div>
+      <div class="card"><img src="assets/img/icons/i_escudo.png" alt=""><h3>Progresión con Estandartes</h3><p>Gana Estandartes incluso cuando pierdes. Invierte en el Campamento: 12 nodos, logros, récords y Reto del día.</p></div>
+      <div class="card"><img src="assets/img/icons/i_reloj.png" alt=""><h3>Partidas de 8 a 15 minutos</h3><p>Funciona sin conexión. Tu partida y tu progreso se guardan solo en tu dispositivo. Sin cuentas ni compras.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="capturas">
+  <div class="wrap">
+    <p class="kicker">ASÍ SE JUEGA</p>
+    <h2>Capturas reales de <span class="hl">Last Island</span></h2>
+    <p class="sub">Todas las imágenes son capturas directas del juego en su versión 1.0.0 para Android.</p>
+    <div class="gallery">
+      <figure class="shot"><a href="assets/img/01_tutorial.webp"><img src="assets/img/01_tutorial.webp" alt="Tutorial interactivo: talar un bosque" loading="lazy" width="1080" height="1920"></a><figcaption>Tutorial interactivo</figcaption></figure>
+      <figure class="shot"><a href="assets/img/02_rutas.webp"><img src="assets/img/02_rutas.webp" alt="Vista de rutas enemigas sobre la isla" loading="lazy" width="1080" height="1920"></a><figcaption>Vista de Rutas</figcaption></figure>
+      <figure class="shot"><a href="assets/img/03_construir.webp"><img src="assets/img/03_construir.webp" alt="Modo construcción de muralla" loading="lazy" width="1080" height="1920"></a><figcaption>Construye donde importa</figcaption></figure>
+      <figure class="shot"><a href="assets/img/04_torre.webp"><img src="assets/img/04_torre.webp" alt="Panel de una torre con sus estadísticas" loading="lazy" width="1080" height="1920"></a><figcaption>Mejora tus edificios</figcaption></figure>
+      <figure class="shot"><a href="assets/img/05_noche.webp"><img src="assets/img/05_noche.webp" alt="Comienza una oleada nocturna" loading="lazy" width="1080" height="1920"></a><figcaption>La noche empieza</figcaption></figure>
+      <figure class="shot"><a href="assets/img/06_batalla.webp"><img src="assets/img/06_batalla.webp" alt="Batalla nocturna con faro, tótems y torres" loading="lazy" width="1080" height="1920"></a><figcaption>Corrientes de Marea en acción</figcaption></figure>
+      <figure class="shot"><a href="assets/img/07_mejoras.webp"><img src="assets/img/07_mejoras.webp" alt="Elección de una carta de mejora" loading="lazy" width="1080" height="1920"></a><figcaption>Elige tu mejora</figcaption></figure>
+      <figure class="shot"><a href="assets/img/08_victoria.webp"><img src="assets/img/08_victoria.webp" alt="Pantalla de victoria con Estandartes" loading="lazy" width="1080" height="1920"></a><figcaption>Resiste y gana Estandartes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="privacidad" class="alt">
+  <div class="wrap">
+    <p class="kicker">TRANSPARENCIA</p>
+    <h2>Privacidad <span class="hl">sin letra pequeña</span></h2>
+    <div class="two-col">
+      <div class="note">
+        <p style="margin-top:0"><b>Versión 1.0.0, sin anuncios.</b> Last Island funciona sin conexión y no tiene cuentas, registro ni compras. Tu partida, tus Estandartes, tus logros y tus ajustes se guardan solo en tu dispositivo. La app no solicita permiso de Internet; el único permiso es la vibración opcional.</p>
+        <p style="margin-bottom:0"><a class="btn teal" href="privacy.html">Leer la política de privacidad</a></p>
+      </div>
+      <div class="note">
+        <p style="margin-top:0"><b>Mirando al futuro.</b> Si en una versión posterior se añaden anuncios recompensados opcionales de Google AdMob, la política de privacidad y la declaración de seguridad de datos de Google Play se actualizarán antes de publicar esa versión. Los anuncios nunca serían obligatorios para jugar ni para progresar.</p>
+        <p style="margin-bottom:0"><a href="privacy.html#top">Política de privacidad completa →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <strong style="color:var(--cream);font-family:'Fredoka'">LAST ISLAND</strong> · Tu isla. Tu última noche.<br>
+      © 2026 Last Island. Android y Google Play son marcas de Google LLC.
+    </div>
+    <div class="links-row">
+      <a href="./">Inicio</a>
+      <a href="#capturas">Capturas</a>
+      <a href="privacy.html">Política de privacidad</a>
+      <a href="https://sergiovinals75-jpg.github.io/">Sitio del desarrollador</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
